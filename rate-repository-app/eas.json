@@ -1,0 +1,47 @@
+{
+  "build": {
+    "base": {
+      "node": "24.15.0",
+      "env": {
+        "EXPO_PUBLIC_APOLLO_URI": "https://rate-repository-api-2.ext.ocp-prod-0.k8s.it.helsinki.fi/"
+      },
+      "android": {
+        "buildType": "apk",
+        "env": {
+          "PLATFORM": "android"
+        }
+      },
+      "channel": "base"
+    },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "env": {
+        "ENVIRONMENT": "development"
+      },
+      "android": {
+        "distribution": "internal",
+        "withoutCredentials": true
+      },
+      "channel": "development"
+    },
+    "staging": {
+      "extends": "base",
+      "env": {
+        "ENVIRONMENT": "staging"
+      },
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "channel": "staging"
+    },
+    "production": {
+      "extends": "base",
+      "env": {
+        "ENVIRONMENT": "preview"
+      },
+      "channel": "production"
+    }
+  }
+}
